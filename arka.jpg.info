@@ -1,0 +1,22 @@
+# Arka Plan Resmi Bilgisi
+
+Bu dosya, arka plan resmi için placeholder'dır.
+
+## Kullanım:
+1. `arka.jpg` adında bir resim dosyası ekleyin
+2. Resim otomatik olarak arka plan olarak kullanılacak
+3. Desteklenen formatlar: JPG, PNG, WebP
+
+## Önerilen Boyutlar:
+- Genişlik: 1920px
+- Yükseklik: 1080px
+- Aspect Ratio: 16:9
+
+## Alternatif:
+Eğer `arka.jpg` dosyası yoksa, tema sistemindeki gradient arka planlar kullanılır.
+
+## Tema Arka Planları:
+- **Soft Pink**: Unsplash kozmetik resmi
+- **Dark**: Koyu gradient
+- **Light**: Açık gradient  
+- **Ocean**: Deniz teması gradient

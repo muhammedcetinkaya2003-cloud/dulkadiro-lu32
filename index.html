@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodlast - Kozmetik</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/state.js"></script>
+</head>
+<body class="theme-soft-pink">
+    <!-- Tema Seçici -->
+    <div class="theme-selector" id="themeSelector">
+        <button class="theme-btn" onclick="toggleThemeSelector()">
+            <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-options" id="themeOptions">
+            <div class="theme-option active" onclick="changeTheme('soft-pink')" data-theme="soft-pink">
+                <div class="theme-preview soft-pink-preview"></div>
+                <span>Soft Pink</span>
+            </div>
+            <div class="theme-option" onclick="changeTheme('dark')" data-theme="dark">
+                <div class="theme-preview dark-preview"></div>
+                <span>Dark</span>
+            </div>
+            <div class="theme-option" onclick="changeTheme('light')" data-theme="light">
+                <div class="theme-preview light-preview"></div>
+                <span>Light</span>
+            </div>
+            <div class="theme-option" onclick="changeTheme('ocean')" data-theme="ocean">
+                <div class="theme-preview ocean-preview"></div>
+                <span>Ocean</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Ana Bar -->
+    <div class="main-bar">
+        <div class="right-controls">
+            <!-- Hamburger Menü -->
+            <button class="hamburger-menu" onclick="togglePanelMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <div class="site-logo">Kodlast</div>
+        
+        <div class="user-controls">
+            <!-- Smart Assistant Butonu -->
+            <button class="smart-assistant-btn" onclick="showSmartAssistant()" title="Akıllı Asistan - Rule-based Chatbot">
+                <i class="fas fa-robot"></i>
+            </button>
+            
+            <!-- Sepet Simgesi -->
+            <button class="cart-icon-btn" onclick="showCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            
+            <div class="user-section" onclick="showLogin()">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Giriş Yap</span>
+                    <span class="user-role" id="userRole"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kullanıcı Menüsü (Giriş Yap Dropdown) -->
+        <div class="user-menu" id="userMenu" onclick="event.stopPropagation()">
+            <div class="user-menu-item" onclick="showProfile()">
+                <i class="fas fa-user"></i> Profilim
+            </div>
+            <div class="user-menu-item" onclick="showFavorites()">
+                <i class="fas fa-heart"></i> Favorilerim
+            </div>
+            <div class="user-menu-item" onclick="showOrders()">
+                <i class="fas fa-truck"></i> Siparişlerim
+            </div>
+            <div class="user-menu-item" onclick="showSupport()">
+                <i class="fas fa-headset"></i> Destek
+            </div>
+            <div class="user-menu-item admin-only" id="adminPanelMenuItem" onclick="showAdmin()" style="display: none;">
+                <i class="fas fa-cog"></i> Admin Panel
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel Menüsü -->
+    <div class="panel-menu" id="panelMenu">
+        <div class="search-container-menu">
+            <input type="text" class="search-input" placeholder="Kozmetik ürünü ara..." onkeypress="handleSearch(event)" id="searchInput">
+        </div>
+        <div class="panel-menu-categories">
+            <div class="category-card" onclick="showCategoryFromMenu('skincare')">
+                <div class="category-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Cilt Bakımı</h4>
+                    <p>Kremler, serumlar ve temizleyiciler</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategoryFromMenu('makeup')">
+                <div class="category-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Makyaj</h4>
+                    <p>Fondöten, ruj ve göz makyajı</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategoryFromMenu('hair')">
+                <div class="category-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Saç Bakımı</h4>
+                    <p>Şampuan, saç kremi ve styling</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategoryFromMenu('fragrance')">
+                <div class="category-icon">
+                    <i class="fas fa-spray-can"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Parfüm</h4>
+                    <p>Kadın ve erkek parfümleri</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategoryFromMenu('body')">
+                <div class="category-icon">
+                    <i class="fas fa-hand-sparkles"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Vücut Bakımı</h4>
+                    <p>Losyonlar ve vücut kremleri</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategoryFromMenu('sun')">
+                <div class="category-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="category-info">
+                    <h4>Güneş Bakımı</h4>
+                    <p>Güneş kremleri ve bronzlaştırıcılar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arka Plan Resmi -->
+    <div class="background-image" style="background-image: url('https://images.unsplash.com/photo-1596462502278-af3efdc991db?w=1920&h=1080&fit=crop');"></div>
+    
+    <!-- Arka Plan Yazısı -->
+    <div class="background-text">
+        <span>KODLAST KOZMETİK</span>
+    </div>
+
+    <!-- Ana Menü -->
+    <div class="main-menu" id="mainMenu">
+        <div class="menu-item" onclick="showProfile()">
+            <i class="fas fa-user"></i> Profilim
+        </div>
+        <div class="menu-item" onclick="showFavorites()">
+            <i class="fas fa-heart"></i> Favorilerim
+        </div>
+        <div class="menu-item" onclick="showCategories()">
+            <i class="fas fa-folder"></i> Kategoriler
+        </div>
+        <div class="menu-item" onclick="showSupport()">
+            <i class="fas fa-headset"></i> Destek
+        </div>
+        <div class="menu-item admin-only" id="adminMenuItem" onclick="showAdmin()" style="display: none;">
+            <i class="fas fa-cog"></i> Admin Panel
+        </div>
+    </div>
+
+    <!-- Kategoriler Paneli -->
+    <div class="side-panel left-panel" id="categoriesPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Kategoriler</h3>
+        </div>
+        <div class="panel-content">
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card" onclick="showCategoryFromMenu('skincare')">
+                    <div class="category-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Cilt Bakımı</h4>
+                        <p>Kremler, serumlar ve temizleyiciler</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showCategoryFromMenu('makeup')">
+                    <div class="category-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Makyaj</h4>
+                        <p>Fondöten, ruj ve göz makyajı</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showCategoryFromMenu('hair')">
+                    <div class="category-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Saç Bakımı</h4>
+                        <p>Şampuan, saç kremi ve styling</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showCategoryFromMenu('fragrance')">
+                    <div class="category-icon">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Parfüm</h4>
+                        <p>Kadın ve erkek parfümleri</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showCategoryFromMenu('body')">
+                    <div class="category-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Vücut Bakımı</h4>
+                        <p>Losyonlar ve vücut kremleri</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showCategoryFromMenu('sun')">
+                    <div class="category-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="category-info">
+                        <h4>Güneş Bakımı</h4>
+                        <p>Güneş kremleri ve bronzlaştırıcılar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sepet Paneli -->
+    <div class="side-panel left-panel" id="cartPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Sepetim</h3>
+        </div>
+        <div class="panel-content">
+            <div class="cart-items" id="cartItems">
+                <div class="empty-state" id="cartEmptyState">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Sepetiniz boş</p>
+                    <small>Ürünleri sepete ekleyerek alışverişe başlayabilirsiniz</small>
+                </div>
+            </div>
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-line">
+                    <span>Ara Toplam:</span>
+                    <span id="subtotal">0₺</span>
+                </div>
+                <div class="summary-line">
+                    <span>Kargo:</span>
+                    <span id="shipping">15₺</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Toplam:</span>
+                    <span id="total">0₺</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">
+                    <i class="fas fa-credit-card"></i> Ödeme Yap
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Siparişler Paneli -->
+    <div class="side-panel left-panel" id="ordersPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Siparişlerim</h3>
+        </div>
+        <div class="panel-content">
+            <div class="orders-list" id="ordersList">
+                <div class="empty-state">
+                    <i class="fas fa-truck"></i>
+                    <p>Henüz siparişiniz yok</p>
+                    <small>İlk siparişinizi vererek alışverişe başlayın</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ürünler Paneli -->
+    <div class="side-panel left-panel" id="productsPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Ürünler</h3>
+        </div>
+        <div class="panel-content">
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card" onclick="selectProduct('Nemlendirici Krem', 'Hyaluronik asitli yoğun nemlendirici', 180, 15, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Krem')">
+                    <div class="discount-badge">%15</div>
+                    <img src="https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Krem" alt="Nemlendirici">
+                    <div class="product-info">
+                        <h4>Nemlendirici Krem</h4>
+                        <p class="product-price">
+                            <span class="original-price">180₺</span>
+                            <span class="discounted-price">153₺</span>
+                        </p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Nemlendirici Krem', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Nemlendirici Krem', 180, 15, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Krem')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Mat Fondöten', 'Tam kapatıcılık sunan mat fondöten', 220, 0, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Fondöten')">
+                    <img src="https://via.placeholder.com/150x150/e879f9/ffffff?text=Fondöten" alt="Fondöten">
+                    <div class="product-info">
+                        <h4>Mat Fondöten</h4>
+                        <p class="product-price">220₺</p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Mat Fondöten', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Mat Fondöten', 220, 0, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Fondöten')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Mat Ruj', 'Uzun süre kalıcı mat ruj', 95, 20, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Ruj')">
+                    <div class="discount-badge">%20</div>
+                    <img src="https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Ruj" alt="Ruj">
+                    <div class="product-info">
+                        <h4>Mat Ruj</h4>
+                        <p class="product-price">
+                            <span class="original-price">95₺</span>
+                            <span class="discounted-price">76₺</span>
+                        </p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Mat Ruj', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Mat Ruj', 95, 20, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Ruj')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Vitamin C Serum', 'Aydınlatıcı vitamin C serumu', 320, 25, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Serum')">
+                    <div class="discount-badge">%25</div>
+                    <img src="https://via.placeholder.com/150x150/e879f9/ffffff?text=Serum" alt="Serum">
+                    <div class="product-info">
+                        <h4>Vitamin C Serum</h4>
+                        <p class="product-price">
+                            <span class="original-price">320₺</span>
+                            <span class="discounted-price">240₺</span>
+                        </p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Vitamin C Serum', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Vitamin C Serum', 320, 25, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Serum')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Göz Kremi', 'Yaşlanma karşıtı göz kremi', 150, 10, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Göz+Kremi')">
+                    <div class="discount-badge">%10</div>
+                    <img src="https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Göz+Kremi" alt="Göz Kremi">
+                    <div class="product-info">
+                        <h4>Göz Kremi</h4>
+                        <p class="product-price">
+                            <span class="original-price">150₺</span>
+                            <span class="discounted-price">135₺</span>
+                        </p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Göz Kremi', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Göz Kremi', 150, 10, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Göz+Kremi')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Maskara', 'Hacim veren siyah maskara', 85, 0, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Maskara')">
+                    <img src="https://via.placeholder.com/150x150/e879f9/ffffff?text=Maskara" alt="Maskara">
+                    <div class="product-info">
+                        <h4>Maskara</h4>
+                        <p class="product-price">85₺</p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Maskara', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Maskara', 85, 0, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=Maskara')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Temizleme Jeli', 'Nazik temizleme jeli', 65, 0, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Jel')">
+                    <img src="https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Jel" alt="Temizleme Jeli">
+                    <div class="product-info">
+                        <h4>Temizleme Jeli</h4>
+                        <p class="product-price">65₺</p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Temizleme Jeli', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Temizleme Jeli', 65, 0, 'https://via.placeholder.com/150x150/f8bbd9/ffffff?text=Jel')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="selectProduct('Güneş Kremi', 'SPF 50+ güneş koruma', 95, 30, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=SPF50')">
+                    <div class="discount-badge">%30</div>
+                    <img src="https://via.placeholder.com/150x150/e879f9/ffffff?text=SPF50" alt="Güneş Kremi">
+                    <div class="product-info">
+                        <h4>Güneş Kremi</h4>
+                        <p class="product-price">
+                            <span class="original-price">95₺</span>
+                            <span class="discounted-price">67₺</span>
+                        </p>
+                        <div class="product-actions-bottom">
+                            <button class="product-action-icon" onclick="event.stopPropagation(); toggleProductFavorite('Güneş Kremi', this)" title="Favorilere Ekle">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="product-action-icon" onclick="event.stopPropagation(); addProductToCart('Güneş Kremi', 95, 30, 'https://via.placeholder.com/150x150/e879f9/ffffff?text=SPF50')" title="Sepete Ekle">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ürün Detay Paneli -->
+    <div class="side-panel right-panel" id="productDetailPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Ürün Detayı</h3>
+        </div>
+        <div class="panel-content">
+            <div class="product-detail-layout">
+                <!-- Sol Taraf - Resimler -->
+                <div class="product-images-section">
+                    <div class="main-image-container">
+                        <img id="productDetailImage" src="https://via.placeholder.com/300x300/f8bbd9/ffffff?text=Ürün" alt="Ürün" class="main-product-image">
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="https://via.placeholder.com/60x60/f8bbd9/ffffff?text=1" alt="Resim 1" class="thumbnail-image" onclick="changeMainImage(this.src)">
+                        <img src="https://via.placeholder.com/60x60/e879f9/ffffff?text=2" alt="Resim 2" class="thumbnail-image" onclick="changeMainImage(this.src)">
+                        <img src="https://via.placeholder.com/60x60/f8bbd9/ffffff?text=3" alt="Resim 3" class="thumbnail-image" onclick="changeMainImage(this.src)">
+                        <img src="https://via.placeholder.com/60x60/e879f9/ffffff?text=4" alt="Resim 4" class="thumbnail-image" onclick="changeMainImage(this.src)">
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf - Ürün Bilgileri -->
+                <div class="product-info-section">
+                    <h2 id="productDetailName">Ürün Adı</h2>
+                    
+                    <div class="product-rating">
+                        <div class="rating-display">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.2 (156 değerlendirme)</span>
+                        </div>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="price" id="productDetailPrice">0₺</div>
+                    </div>
+
+                    <p id="productDetailDescription" class="product-description">Ürün açıklaması</p>
+
+                    <div class="product-features">
+                        <h4>Ürün Özellikleri</h4>
+                        <ul id="productFeatures">
+                            <li><i class="fas fa-check"></i> Doğal içerikler</li>
+                            <li><i class="fas fa-check"></i> Dermatolog tarafından test edilmiş</li>
+                            <li><i class="fas fa-check"></i> Tüm cilt türlerine uygun</li>
+                            <li><i class="fas fa-check"></i> Hypoalerjenik formül</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-actions-detail">
+                        <button class="favorite-btn" onclick="toggleDetailFavorite()" id="detailFavoriteBtn">
+                            <i class="far fa-heart"></i> Favorilere Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alt Taraf - Sepete Ekleme -->
+            <div class="product-cart-section">
+                <div class="quantity-selector">
+                    <label>Miktar:</label>
+                    <div class="quantity-controls-detail">
+                        <button class="qty-btn" onclick="decreaseQuantity()">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="number" id="productQuantity" value="1" min="1" class="qty-input">
+                        <button class="qty-btn" onclick="increaseQuantity()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="add-to-cart-btn-large" onclick="addToCart()">
+                    <i class="fas fa-shopping-cart"></i> Sepete Ekle
+                </button>
+            </div>
+
+            <!-- Ürün Yorumları -->
+            <div class="product-reviews" id="productReviews">
+                <h4><i class="fas fa-star"></i> Müşteri Yorumları</h4>
+                
+                <!-- Yorum Yazma Formu -->
+                <div class="review-form" id="reviewForm">
+                    <h5>Değerlendirme Yapın</h5>
+                    <div class="rating-input">
+                        <span>Puanınız:</span>
+                        <div class="star-rating" id="starRating">
+                            <i class="far fa-star" data-rating="1" onclick="setRating(1)"></i>
+                            <i class="far fa-star" data-rating="2" onclick="setRating(2)"></i>
+                            <i class="far fa-star" data-rating="3" onclick="setRating(3)"></i>
+                            <i class="far fa-star" data-rating="4" onclick="setRating(4)"></i>
+                            <i class="far fa-star" data-rating="5" onclick="setRating(5)"></i>
+                        </div>
+                    </div>
+                    <textarea id="reviewText" placeholder="Yorumunuzu yazın..." rows="3"></textarea>
+                    <button onclick="submitReview()" class="submit-review-btn">
+                        <i class="fas fa-paper-plane"></i> Yorum Gönder
+                    </button>
+                </div>
+                
+                <!-- Yorumlar Listesi -->
+                <div class="reviews-list" id="reviewsList">
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">M</div>
+                                <div class="reviewer-details">
+                                    <h6>Mustafa K.</h6>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="review-date">2 gün önce</span>
+                        </div>
+                        <p class="review-text">Çok memnun kaldım, kesinlikle tavsiye ederim!</p>
+                        <div class="review-actions">
+                            <button class="review-like" onclick="likeReview(this)">
+                                <i class="far fa-thumbs-up"></i> Yararlı (5)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">S</div>
+                                <div class="reviewer-details">
+                                    <h6>Süleyman Y.</h6>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="review-date">1 hafta önce</span>
+                        </div>
+                        <p class="review-text">Kaliteli ürün, hızlı kargo. Teşekkürler.</p>
+                        <div class="review-actions">
+                            <button class="review-like" onclick="likeReview(this)">
+                                <i class="far fa-thumbs-up"></i> Yararlı (3)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Favoriler Paneli -->
+    <div class="side-panel left-panel" id="favoritesPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Favorilerim</h3>
+        </div>
+        <div class="panel-content">
+            <div class="favorites-grid" id="favoritesGrid">
+                <div class="empty-state" id="favoritesEmptyState">
+                    <i class="fas fa-heart"></i>
+                    <p>Henüz favori ürününüz yok</p>
+                    <small>Ürünlerin yanındaki kalp ikonuna tıklayarak favorilere ekleyebilirsiniz</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profil Paneli -->
+    <div class="side-panel left-panel" id="profilePanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Profilim</h3>
+        </div>
+        <div class="panel-content">
+            <!-- Profil Başlığı -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="profileImage" src="https://via.placeholder.com/100x100/f8bbd9/ffffff?text=👤" alt="Profil">
+                </div>
+                <div class="profile-basic">
+                    <h3 id="profileName">Kullanıcı Adı</h3>
+                    <p id="profileRole">Kullanıcı</p>
+                    <p id="profileJoinDate">Üyelik: Ocak 2026</p>
+                </div>
+            </div>
+
+            <!-- Profil Bilgileri -->
+            <div class="profile-section">
+                <h4>Hesap Bilgileri</h4>
+                <div class="profile-info-item">
+                    <span class="info-label"><i class="fas fa-envelope"></i> E-posta:</span>
+                    <span class="info-value" id="profileEmail">user@example.com</span>
+                </div>
+                <div class="profile-info-item">
+                    <span class="info-label"><i class="fas fa-phone"></i> Telefon:</span>
+                    <span class="info-value" id="profilePhone">+90 555 123 4567</span>
+                </div>
+                <div class="profile-info-item">
+                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Şehir:</span>
+                    <span class="info-value" id="profileCity">İstanbul</span>
+                </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="profile-section">
+                <h4>İstatistikler</h4>
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalOrders">0</div>
+                        <div class="stat-label">Toplam Sipariş</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalSpent">0₺</div>
+                        <div class="stat-label">Toplam Harcama</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="favoriteCount">0</div>
+                        <div class="stat-label">Favoriler</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hızlı İşlemler -->
+            <div class="profile-section">
+                <h4>Hızlı İşlemler</h4>
+                <button class="profile-action-btn" onclick="showOrders()">
+                    <i class="fas fa-truck"></i> Siparişlerim
+                </button>
+                <button class="profile-action-btn" onclick="showFavorites()">
+                    <i class="fas fa-heart"></i> Favorilerim
+                </button>
+                <button class="profile-action-btn" onclick="showCart()">
+                    <i class="fas fa-shopping-cart"></i> Sepetim
+                </button>
+            </div>
+
+            <!-- Çıkış Yap Butonu -->
+            <button class="logout-btn" id="logoutBtn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </button>
+        </div>
+    </div>
+
+    <!-- Destek Paneli -->
+    <div class="side-panel right-panel" id="supportPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Destek Merkezi</h3>
+        </div>
+        <div class="panel-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h5>Telefon</h5>
+                        <p>0850 123 45 67</p>
+                        <span>Pazartesi - Cuma: 09:00 - 18:00</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h5>E-posta</h5>
+                        <p>destek@kodlast.com</p>
+                        <span>24 saat içinde yanıt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Paneli -->
+    <div class="side-panel left-panel admin-panel" id="adminPanel">
+        <div class="panel-header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Admin Paneli</h3>
+        </div>
+        <div class="panel-content">
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="showAdminTab('dashboard')">
+                    <i class="fas fa-chart-bar"></i> Dashboard
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('products')">
+                    <i class="fas fa-box"></i> Ürünler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('orders')">
+                    <i class="fas fa-shopping-cart"></i> Siparişler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('shipping')">
+                    <i class="fas fa-truck"></i> Kargo
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('invoices')">
+                    <i class="fas fa-file-invoice"></i> Faturalar
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('customers')">
+                    <i class="fas fa-users"></i> Müşteriler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('analytics')">
+                    <i class="fas fa-chart-line"></i> Analitik
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('settings')">
+                    <i class="fas fa-cog"></i> Ayarlar
+                </button>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div class="admin-tab-content active" id="adminDashboard">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalProducts">24</h4>
+                            <p>Toplam Ürün</p>
+                            <span class="stat-change positive">+3 bu ay</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalOrders">156</h4>
+                            <p>Toplam Sipariş</p>
+                            <span class="stat-change positive">+12 bugün</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalUsers">1,247</h4>
+                            <p>Toplam Müşteri</p>
+                            <span class="stat-change positive">+45 bu hafta</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-lira-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalRevenue">47,850₺</h4>
+                            <p>Bu Ay Gelir</p>
+                            <span class="stat-change positive">+15.3%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hızlı İstatistikler -->
+                <div class="quick-stats">
+                    <div class="quick-stat-item">
+                        <div class="quick-stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <h5 id="pendingOrders">8</h5>
+                            <p>Bekleyen Sipariş</p>
+                        </div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="quick-stat-icon shipping">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <h5 id="shippingOrders">23</h5>
+                            <p>Kargoda</p>
+                        </div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="quick-stat-icon low-stock">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <h5 id="lowStockProducts">5</h5>
+                            <p>Stok Azalıyor</p>
+                        </div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="quick-stat-icon reviews">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <h5 id="pendingReviews">12</h5>
+                            <p>Bekleyen Yorum</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Son Aktiviteler -->
+                <div class="admin-section">
+                    <h4><i class="fas fa-clock"></i> Son Aktiviteler</h4>
+                    <div class="activity-feed" id="activityFeed">
+                        <div class="activity-item">
+                            <div class="activity-icon order">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Yeni sipariş alındı</strong></p>
+                                <p>Mustafa K. - #KDL1704901234 - 245₺</p>
+                                <span class="activity-time">5 dakika önce</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon product">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Stok güncellendi</strong></p>
+                                <p>Vitamin C Serum - 15 adet eklendi</p>
+                                <span class="activity-time">12 dakika önce</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon review">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Yeni yorum</strong></p>
+                                <p>Süleyman Y. - Nemlendirici Krem - 5 yıldız</p>
+                                <span class="activity-time">25 dakika önce</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grafik Alanı -->
+                <div class="admin-section">
+                    <h4><i class="fas fa-chart-area"></i> Satış Grafiği (Son 7 Gün)</h4>
+                    <div class="chart-container">
+                        <canvas id="salesChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ürünler Tab -->
+            <div class="admin-tab-content" id="adminProducts">
+                <div class="admin-section">
+                    <h4><i class="fas fa-plus"></i> Yeni Ürün Ekle</h4>
+                    <div class="admin-form">
+                        <input type="text" id="productNameInput" placeholder="Ürün Adı" class="form-input">
+                        <textarea id="productDescInput" placeholder="Ürün Açıklaması" class="form-input" rows="3"></textarea>
+                        <input type="number" id="productPriceInput" placeholder="Fiyat (₺)" class="form-input">
+                        <input type="number" id="productDiscountInput" placeholder="İndirim %" class="form-input" min="0" max="90">
+                        <input type="url" id="productImageInput" placeholder="Ürün Görseli URL" class="form-input">
+                        <select id="productCategoryInput" class="form-input">
+                            <option value="">Kategori Seçin</option>
+                            <option value="skincare">Cilt Bakımı</option>
+                            <option value="makeup">Makyaj</option>
+                            <option value="hair">Saç Bakımı</option>
+                            <option value="fragrance">Parfüm</option>
+                            <option value="body">Vücut Bakımı</option>
+                            <option value="sun">Güneş Bakımı</option>
+                        </select>
+                        <button onclick="addNewProduct()" class="admin-btn">
+                            <i class="fas fa-save"></i> Ürün Ekle
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mevcut Ürünler -->
+                <div class="admin-section">
+                    <h4><i class="fas fa-list"></i> Mevcut Ürünler</h4>
+                    <div class="admin-products-list" id="adminProductsList">
+                        <!-- Ürünler buraya yüklenecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Siparişler Tab -->
+            <div class="admin-tab-content" id="adminOrders">
+                <div class="admin-section">
+                    <h4><i class="fas fa-shopping-cart"></i> Sipariş Yönetimi</h4>
+                    <div class="order-filters">
+                        <button class="filter-btn active" onclick="filterOrders('all')">Tümü</button>
+                        <button class="filter-btn" onclick="filterOrders('pending')">Beklemede</button>
+                        <button class="filter-btn" onclick="filterOrders('approved')">Onaylandı</button>
+                        <button class="filter-btn" onclick="filterOrders('shipped')">Kargoda</button>
+                        <button class="filter-btn" onclick="filterOrders('delivered')">Teslim Edildi</button>
+                    </div>
+                    <div class="admin-orders-list" id="adminOrdersList">
+                        <div class="empty-state">
+                            <p>Henüz sipariş yok</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kargo Tab -->
+            <div class="admin-tab-content" id="adminShipping">
+                <div class="admin-section">
+                    <h4><i class="fas fa-truck"></i> Kargo Yönetimi</h4>
+                    <div class="shipping-filters">
+                        <button class="filter-btn active" onclick="filterShipping('all')">Tümü</button>
+                        <button class="filter-btn" onclick="filterShipping('ready')">Hazır</button>
+                        <button class="filter-btn" onclick="filterShipping('shipped')">Kargoda</button>
+                        <button class="filter-btn" onclick="filterShipping('delivered')">Teslim Edildi</button>
+                    </div>
+                    <div class="shipping-list" id="shippingList">
+                        <!-- Kargo öğeleri buraya yüklenecek -->
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h4><i class="fas fa-plus"></i> Toplu Kargo İşlemleri</h4>
+                    <div class="bulk-shipping-actions">
+                        <button class="admin-btn" onclick="bulkShipOrders()">
+                            <i class="fas fa-truck"></i> Seçilenleri Kargoya Ver
+                        </button>
+                        <button class="admin-btn" onclick="generateShippingLabels()">
+                            <i class="fas fa-print"></i> Kargo Etiketleri Yazdır
+                        </button>
+                        <button class="admin-btn" onclick="exportShippingData()">
+                            <i class="fas fa-download"></i> Kargo Verilerini Dışa Aktar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Faturalar Tab -->
+            <div class="admin-tab-content" id="adminInvoices">
+                <div class="admin-section">
+                    <h4><i class="fas fa-file-invoice"></i> Fatura Yönetimi</h4>
+                    <div class="invoice-stats">
+                        <div class="invoice-stat-card">
+                            <div class="invoice-stat-icon">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <div class="invoice-stat-info">
+                                <h5>156</h5>
+                                <p>Toplam Fatura</p>
+                            </div>
+                        </div>
+                        <div class="invoice-stat-card">
+                            <div class="invoice-stat-icon paid">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="invoice-stat-info">
+                                <h5>142</h5>
+                                <p>Ödenen</p>
+                            </div>
+                        </div>
+                        <div class="invoice-stat-card">
+                            <div class="invoice-stat-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="invoice-stat-info">
+                                <h5>14</h5>
+                                <p>Bekleyen</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-filters">
+                        <button class="filter-btn active" onclick="filterInvoices('all')">Tümü</button>
+                        <button class="filter-btn" onclick="filterInvoices('paid')">Ödenen</button>
+                        <button class="filter-btn" onclick="filterInvoices('pending')">Bekleyen</button>
+                        <button class="filter-btn" onclick="filterInvoices('overdue')">Geciken</button>
+                    </div>
+                    
+                    <div class="invoices-list" id="invoicesList">
+                        <!-- Faturalar buraya yüklenecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Müşteriler Tab -->
+            <div class="admin-tab-content" id="adminCustomers">
+                <div class="admin-section">
+                    <h4><i class="fas fa-users"></i> Müşteri Yönetimi</h4>
+                    <div class="customer-stats">
+                        <div class="customer-stat-card">
+                            <div class="customer-stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="customer-stat-info">
+                                <h5>1,247</h5>
+                                <p>Toplam Müşteri</p>
+                            </div>
+                        </div>
+                        <div class="customer-stat-card">
+                            <div class="customer-stat-icon active">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="customer-stat-info">
+                                <h5>892</h5>
+                                <p>Aktif Müşteri</p>
+                            </div>
+                        </div>
+                        <div class="customer-stat-card">
+                            <div class="customer-stat-icon new">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="customer-stat-info">
+                                <h5>45</h5>
+                                <p>Bu Hafta Yeni</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="customers-list" id="customersList">
+                        <!-- Müşteriler buraya yüklenecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analitik Tab -->
+            <div class="admin-tab-content" id="adminAnalytics">
+                <div class="admin-section">
+                    <h4><i class="fas fa-chart-line"></i> Satış Analitikleri</h4>
+                    <div class="analytics-period">
+                        <button class="period-btn active" onclick="changePeriod('week')">Bu Hafta</button>
+                        <button class="period-btn" onclick="changePeriod('month')">Bu Ay</button>
+                        <button class="period-btn" onclick="changePeriod('year')">Bu Yıl</button>
+                    </div>
+                    
+                    <div class="analytics-charts">
+                        <div class="chart-card">
+                            <h5>Satış Trendi</h5>
+                            <canvas id="salesTrendChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h5>Kategori Dağılımı</h5>
+                            <canvas id="categoryChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h4><i class="fas fa-trophy"></i> En Çok Satan Ürünler</h4>
+                    <div class="top-products" id="topProducts">
+                        <!-- En çok satan ürünler buraya yüklenecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ayarlar Tab -->
+            <div class="admin-tab-content" id="adminSettings">
+                <div class="admin-section">
+                    <h4><i class="fas fa-store"></i> Mağaza Ayarları</h4>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Mağaza Adı</label>
+                            <input type="text" class="form-input" value="Kodlast Kozmetik" id="storeName">
+                        </div>
+                        <div class="form-group">
+                            <label>Mağaza Açıklaması</label>
+                            <textarea class="form-input" rows="3" id="storeDescription">En kaliteli kozmetik ürünleri ile güzelliğinizi keşfedin.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>İletişim E-postası</label>
+                            <input type="email" class="form-input" value="info@kodlast.com" id="storeEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="tel" class="form-input" value="0850 123 45 67" id="storePhone">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h4><i class="fas fa-shipping-fast"></i> Kargo Ayarları</h4>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Ücretsiz Kargo Limiti (₺)</label>
+                            <input type="number" class="form-input" value="150" id="freeShippingLimit">
+                        </div>
+                        <div class="form-group">
+                            <label>Kargo Ücreti (₺)</label>
+                            <input type="number" class="form-input" value="15" id="shippingCost">
+                        </div>
+                        <div class="form-group">
+                            <label>Kargo Firması</label>
+                            <select class="form-input" id="shippingCompany">
+                                <option value="aras">Aras Kargo</option>
+                                <option value="yurtici">Yurtiçi Kargo</option>
+                                <option value="mng">MNG Kargo</option>
+                                <option value="ptt">PTT Kargo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h4><i class="fas fa-bell"></i> Bildirim Ayarları</h4>
+                    <div class="notification-settings">
+                        <label class="setting-item">
+                            <span>Yeni sipariş bildirimi</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                        </label>
+                        <label class="setting-item">
+                            <span>Stok azalma uyarısı</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                        </label>
+                        <label class="setting-item">
+                            <span>Yeni yorum bildirimi</span>
+                            <input type="checkbox">
+                            <span class="toggle-switch"></span>
+                        </label>
+                        <label class="setting-item">
+                            <span>Günlük rapor e-postası</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-actions">
+                    <button class="admin-btn" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Ayarları Kaydet
+                    </button>
+                    <button class="admin-btn secondary" onclick="resetSettings()">
+                        <i class="fas fa-undo"></i> Varsayılana Dön
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Kullanıcılar Tab -->
+            <div class="admin-tab-content" id="adminUsers">
+                <div class="admin-section">
+                    <h4><i class="fas fa-users-cog"></i> Kullanıcı Yönetimi</h4>
+                    <div class="user-list">
+                        <div class="user-item">
+                            <div class="user-avatar-small">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="user-info-small">
+                                <h5>myc</h5>
+                                <p>Admin</p>
+                            </div>
+                            <span class="user-status active">Aktif</span>
+                        </div>
+                        <div class="user-item">
+                            <div class="user-avatar-small">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-info-small">
+                                <h5>user</h5>
+                                <p>Kullanıcı</p>
+                            </div>
+                            <span class="user-status active">Aktif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Yorumlar Tab -->
+            <div class="admin-tab-content" id="adminReviews">
+                <div class="admin-section">
+                    <h4><i class="fas fa-star"></i> Yorum Yönetimi</h4>
+                    
+                    <!-- Yorum İstatistikleri -->
+                    <div class="review-stats-grid">
+                        <div class="review-stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="totalReviewsCount">0</h5>
+                                <p>Toplam Yorum</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="pendingReviewsCount">0</h5>
+                                <p>Onay Bekleyen</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon complaint">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="complaintReviewsCount">0</h5>
+                                <p>Şikayet Edilen</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="avgRatingCount">0</h5>
+                                <p>Ort. Puan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtreleme Seçenekleri -->
+                    <div class="review-filters">
+                        <button class="filter-btn active" onclick="filterReviews('all')">
+                            <i class="fas fa-list"></i> Tümü
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('pending')">
+                            <i class="fas fa-hourglass-half"></i> Onay Bekleyen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('approved')">
+                            <i class="fas fa-check-circle"></i> Onaylı
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('rejected')">
+                            <i class="fas fa-times-circle"></i> Reddedilen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('complaint')">
+                            <i class="fas fa-flag"></i> Şikayet Edilen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('low-rating')">
+                            <i class="fas fa-star-half-alt"></i> Düşük Puan
+                        </button>
+                    </div>
+
+                    <!-- Yorum Listesi -->
+                    <div class="admin-reviews-list" id="adminReviewsList">
+                        <!-- Dinamik olarak doldurulacak -->
+                    </div>
+                </div>
+                            </div>
+                            <div class="review-actions">
+                                <button class="approve-btn">
+                                    <i class="fas fa-check"></i> Onayla
+                                </button>
+                                <button class="reject-btn">
+                                    <i class="fas fa-times"></i> Reddet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giriş Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Giriş Yap</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-form">
+                    <input type="text" id="usernameInput" placeholder="Kullanıcı Adı" class="form-input" onkeypress="handleLoginKeypress(event)">
+                    <input type="password" id="passwordInput" placeholder="Şifre" class="form-input" onkeypress="handleLoginKeypress(event)">
+                    <button onclick="login()" class="login-btn">Giriş Yap</button>
+                    <div class="login-hints">
+                        <p><strong>Test Kullanıcıları:</strong></p>
+                        <p>• <code>myc</code> / <code>123456</code> - Admin</p>
+                        <p>• <code>user</code> / <code>user</code> - Normal Kullanıcı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ödeme Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h3>Ödeme Bilgileri</h3>
+                <button class="close-btn" onclick="closeModal('paymentModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <h4>Sipariş Özeti</h4>
+                    <div class="payment-items" id="paymentItems"></div>
+                    <div class="payment-total">
+                        <span>Toplam: </span>
+                        <span id="paymentTotal">0₺</span>
+                    </div>
+                </div>
+                <div class="payment-form">
+                    <h4>Kart Bilgileri</h4>
+                    <div class="card-input-group">
+                        <input type="text" id="cardNumber" placeholder="Kart Numarası" class="form-input card-number" maxlength="19" onkeyup="formatCardNumber(this)">
+                        <div class="card-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="expiryDate" placeholder="AA/YY" class="form-input" maxlength="5" onkeyup="formatExpiryDate(this)">
+                        <input type="text" id="cvv" placeholder="CVV" class="form-input" maxlength="3" onkeyup="formatCVV(this)">
+                    </div>
+                    <input type="text" id="cardHolder" placeholder="Kart Sahibinin Adı" class="form-input">
+                    
+                    <h4>Fatura Bilgileri</h4>
+                    <div class="form-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isCompany" onchange="toggleCompanyFields()">
+                            <span class="checkmark"></span>Kurumsal Fatura
+                        </label>
+                    </div>
+                    <div id="companyFields" style="display: none;">
+                        <input type="text" id="companyName" placeholder="Şirket Adı" class="form-input">
+                        <input type="text" id="taxNumber" placeholder="Vergi Numarası" class="form-input">
+                        <input type="text" id="taxOffice" placeholder="Vergi Dairesi" class="form-input">
+                    </div>
+                    
+                    <h4>Teslimat Adresi</h4>
+                    <input type="text" id="fullName" placeholder="Ad Soyad" class="form-input">
+                    <input type="text" id="phone" placeholder="Telefon" class="form-input">
+                    <textarea id="address" placeholder="Adres" class="form-input" rows="3"></textarea>
+                    <div class="form-row">
+                        <input type="text" id="city" placeholder="Şehir" class="form-input">
+                        <input type="text" id="postalCode" placeholder="Posta Kodu" class="form-input">
+                    </div>
+                    
+                    <div class="payment-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="saveCard">
+                            <span class="checkmark"></span>Kart bilgilerimi kaydet
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" checked>
+                            <span class="checkmark"></span>Kullanım şartlarını kabul ediyorum
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeSms">
+                            <span class="checkmark"></span>SMS ile bilgilendirilmek istiyorum
+                        </label>
+                    </div>
+                    
+                    <button onclick="processPayment()" class="payment-btn" id="paymentBtn">
+                        <i class="fas fa-lock"></i> Güvenli Ödeme Yap
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- E-Fatura Modal -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content invoice-modal">
+            <div class="modal-header">
+                <h3>E-Fatura</h3>
+                <button class="close-btn" onclick="closeModal('invoiceModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="invoice-content" id="invoiceContent">
+                    <!-- Fatura içeriği buraya yüklenecek -->
+                </div>
+                <div class="invoice-actions">
+                    <button onclick="downloadInvoice()" class="download-btn">
+                        <i class="fas fa-download"></i> PDF İndir
+                    </button>
+                    <button onclick="printInvoice()" class="print-btn">
+                        <i class="fas fa-print"></i> Yazdır
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sipariş Onay Modal -->
+    <div class="modal" id="orderApprovalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sipariş Onayı</h3>
+                <button class="close-btn" onclick="closeModal('orderApprovalModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-approval-content" id="orderApprovalContent">
+                    <!-- Sipariş detayları buraya yüklenecek -->
+                </div>
+                <div class="approval-actions">
+                    <button onclick="approveOrder()" class="approve-order-btn">
+                        <i class="fas fa-check"></i> Siparişi Onayla
+                    </button>
+                    <button onclick="rejectOrder()" class="reject-order-btn">
+                        <i class="fas fa-times"></i> Siparişi Reddet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kargo Takip Modal -->
+    <div class="modal" id="trackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kargo Takip</h3>
+                <button class="close-btn" onclick="closeModal('trackingModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="tracking-info">
+                    <div class="tracking-number">
+                        <strong>Takip No:</strong> <span id="trackingNumber">KDL123456789</span>
+                    </div>
+                    <div class="tracking-status">
+                        <div class="status-item completed">
+                            <div class="status-icon"><i class="fas fa-check"></i></div>
+                            <div class="status-info">
+                                <h5>Sipariş Alındı</h5>
+                                <p>10 Ocak 2026, 14:30</p>
+                            </div>
+                        </div>
+                        <div class="status-item completed">
+                            <div class="status-icon"><i class="fas fa-box"></i></div>
+                            <div class="status-info">
+                                <h5>Hazırlanıyor</h5>
+                                <p>10 Ocak 2026, 16:45</p>
+                            </div>
+                        </div>
+                        <div class="status-item active">
+                            <div class="status-icon"><i class="fas fa-truck"></i></div>
+                            <div class="status-info">
+                                <h5>Kargoya Verildi</h5>
+                                <p>11 Ocak 2026, 09:15</p>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-icon"><i class="fas fa-home"></i></div>
+                            <div class="status-info">
+                                <h5>Teslim Edildi</h5>
+                                <p>Bekleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Panel -->
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <i class="fas fa-robot"></i>
+                <span>Kodlast AI Asistanı</span>
+            </div>
+            <button class="ai-close-btn" onclick="closeAIChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message">
+                <div class="ai-message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="ai-message-content">
+                    <p>Merhaba! 👋 Ben Kodlast AI Asistanınız. Size ürün önerileri, cilt analizi ve kişiselleştirilmiş tavsiyeler sunabilirim.</p>
+                    <div class="ai-quick-options">
+                        <button class="quick-option" onclick="sendAIMessage('Bana ürün öner')">
+                            <i class="fas fa-gift"></i> Ürün Öner
+                        </button>
+                        <button class="quick-option" onclick="sendAIMessage('Cilt tipim nedir')">
+                            <i class="fas fa-spa"></i> Cilt Analizi
+                        </button>
+                        <button class="quick-option" onclick="sendAIMessage('Sorun çöz')">
+                            <i class="fas fa-wrench"></i> Sorun Çöz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ai-chat-input">
+            <input type="text" id="aiChatInput" placeholder="Sorunuzu yazın..." onkeypress="handleAIChatKeypress(event)">
+            <button class="ai-send-btn" onclick="sendAIMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllPanels('clearHistory')"></div>
+
+    <!-- Admin Panel -->
+    <div class="side-panel left-panel" id="adminLayout">
+        <div class="panel-header">
+            <button class="back-btn" onclick="exitAdminPanel()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h3>Admin Paneli</h3>
+        </div>
+        <div class="panel-content">
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="showAdminTab('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('users')">
+                    <i class="fas fa-users"></i> Kullanıcılar
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('orders')">
+                    <i class="fas fa-shopping-cart"></i> Siparişler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('products')">
+                    <i class="fas fa-box"></i> Ürünler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('categories')">
+                    <i class="fas fa-folder"></i> Kategoriler
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('analytics')">
+                    <i class="fas fa-chart-bar"></i> Analitik
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('settings')">
+                    <i class="fas fa-cog"></i> Ayarlar
+                </button>
+                <button class="admin-tab-btn" onclick="showAdminTab('reviews')">
+                    <i class="fas fa-star"></i> Yorumlar
+                </button>
+            </div>
+            
+            <div class="admin-content">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="admin-tab-content active">
+                    <h4>Dashboard</h4>
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card" onclick="showAdminTab('orders')">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #ff6b9d, #c44569);">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5>156</h5>
+                                <p>Toplam Sipariş</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card" onclick="showAdminTab('users')">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5>1,247</h5>
+                                <p>Toplam Kullanıcı</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card" onclick="showAdminTab('products')">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #0984e3, #74b9ff);">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5>24</h5>
+                                <p>Toplam Ürün</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card" onclick="showAdminTab('analytics')">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                                <i class="fas fa-lira-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5>47,850₺</h5>
+                                <p>Bu Ay Gelir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="users-tab" class="admin-tab-content">
+                    <h4>Kullanıcılar</h4>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Kullanıcı Adı</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Kayıt Tarihi</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>myc</td>
+                                    <td>admin@kodlast.com</td>
+                                    <td><span class="badge badge-admin">Admin</span></td>
+                                    <td>01 Ocak 2026</td>
+                                    <td><button class="btn-small btn-edit">Düzenle</button></td>
+                                </tr>
+                                <tr>
+                                    <td>user</td>
+                                    <td>user@example.com</td>
+                                    <td><span class="badge badge-user">Kullanıcı</span></td>
+                                    <td>10 Ocak 2026</td>
+                                    <td><button class="btn-small btn-edit">Düzenle</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders-tab" class="admin-tab-content">
+                    <h4>Siparişler</h4>
+                    <div class="order-filters">
+                        <button class="filter-btn active" onclick="filterOrders('all')">Tümü</button>
+                        <button class="filter-btn" onclick="filterOrders('pending')">Beklemede</button>
+                        <button class="filter-btn" onclick="filterOrders('approved')">Onaylandı</button>
+                        <button class="filter-btn" onclick="filterOrders('preparing')">Hazırlanıyor</button>
+                        <button class="filter-btn" onclick="filterOrders('shipped')">Kargoda</button>
+                        <button class="filter-btn" onclick="filterOrders('delivered')">Teslim Edildi</button>
+                    </div>
+                    <div class="admin-orders-list" id="adminOrdersList">
+                        <div class="empty-state">
+                            <p>Henüz sipariş yok</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="products-tab" class="admin-tab-content">
+                    <h4>Ürünler</h4>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Ürün Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Fiyat</th>
+                                    <th>Stok</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nemlendirici Krem</td>
+                                    <td>Cilt Bakımı</td>
+                                    <td>180₺</td>
+                                    <td><span class="stock-badge">45</span></td>
+                                    <td><button class="btn-small btn-edit">Düzenle</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Mat Fondöten</td>
+                                    <td>Makyaj</td>
+                                    <td>220₺</td>
+                                    <td><span class="stock-badge">32</span></td>
+                                    <td><button class="btn-small btn-edit">Düzenle</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Vitamin C Serum</td>
+                                    <td>Cilt Bakımı</td>
+                                    <td>320₺</td>
+                                    <td><span class="stock-badge low">8</span></td>
+                                    <td><button class="btn-small btn-edit">Düzenle</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Categories Tab -->
+                <div id="categories-tab" class="admin-tab-content">
+                    <h4>Kategoriler</h4>
+                    <div class="admin-categories-grid">
+                        <div class="category-item">
+                            <div class="category-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h5>Cilt Bakımı</h5>
+                            <p>8 ürün</p>
+                            <button class="btn-small btn-edit">Düzenle</button>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h5>Makyaj</h5>
+                            <p>6 ürün</p>
+                            <button class="btn-small btn-edit">Düzenle</button>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-icon">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h5>Saç Bakımı</h5>
+                            <p>5 ürün</p>
+                            <button class="btn-small btn-edit">Düzenle</button>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-icon">
+                                <i class="fas fa-spray-can"></i>
+                            </div>
+                            <h5>Parfüm</h5>
+                            <p>3 ürün</p>
+                            <button class="btn-small btn-edit">Düzenle</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="admin-tab-content">
+                    <h4>Analitik</h4>
+                    <div class="analytics-section">
+                        <div class="analytics-card">
+                            <h5>Ziyaretçi İstatistikleri</h5>
+                            <div class="analytics-stats">
+                                <div class="analytics-item">
+                                    <span>Bugün</span>
+                                    <strong>1,234</strong>
+                                </div>
+                                <div class="analytics-item">
+                                    <span>Bu Hafta</span>
+                                    <strong>8,567</strong>
+                                </div>
+                                <div class="analytics-item">
+                                    <span>Bu Ay</span>
+                                    <strong>34,892</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h5>Satış Performansı</h5>
+                            <div class="analytics-stats">
+                                <div class="analytics-item">
+                                    <span>Günlük Ortalama</span>
+                                    <strong>2,450₺</strong>
+                                </div>
+                                <div class="analytics-item">
+                                    <span>Haftalık Toplam</span>
+                                    <strong>17,150₺</strong>
+                                </div>
+                                <div class="analytics-item">
+                                    <span>Aylık Toplam</span>
+                                    <strong>47,850₺</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="admin-tab-content">
+                    <h4>Sistem Ayarları</h4>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Site Adı</label>
+                            <input type="text" value="Kodlast Kozmetik" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>İletişim Email</label>
+                            <input type="email" value="info@kodlast.com" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="tel" value="+90 555 123 4567" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Kargo Ücreti</label>
+                            <input type="number" value="15" class="form-input">
+                        </div>
+                        <button class="btn-primary">Kaydet</button>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="reviews-tab" class="admin-tab-content">
+                    <h4><i class="fas fa-star"></i> Yorum Yönetimi</h4>
+                    
+                    <!-- Yorum İstatistikleri -->
+                    <div class="review-stats-grid">
+                        <div class="review-stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="totalReviewsCount">0</h5>
+                                <p>Toplam Yorum</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="pendingReviewsCount">0</h5>
+                                <p>Onay Bekleyen</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon complaint">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="complaintReviewsCount">0</h5>
+                                <p>Şikayet Edilen</p>
+                            </div>
+                        </div>
+                        <div class="review-stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 id="avgRatingCount">0</h5>
+                                <p>Ort. Puan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtreleme Seçenekleri -->
+                    <div class="review-filters">
+                        <button class="filter-btn active" onclick="filterReviews('all')">
+                            <i class="fas fa-list"></i> Tümü
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('pending')">
+                            <i class="fas fa-hourglass-half"></i> Onay Bekleyen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('approved')">
+                            <i class="fas fa-check-circle"></i> Onaylı
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('rejected')">
+                            <i class="fas fa-times-circle"></i> Reddedilen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('complaint')">
+                            <i class="fas fa-flag"></i> Şikayet Edilen
+                        </button>
+                        <button class="filter-btn" onclick="filterReviews('low-rating')">
+                            <i class="fas fa-star-half-alt"></i> Düşük Puan
+                        </button>
+                    </div>
+
+                    <!-- Yorum Listesi -->
+                    <div class="admin-reviews-list" id="adminReviewsList">
+                        <!-- Dinamik olarak doldurulacak -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Assistant Modal -->
+    <div class="modal" id="smartAssistantModal">
+        <div class="modal-content smart-assistant-modal">
+            <div class="smart-assistant-header">
+                <div class="smart-assistant-title">
+                    <div class="assistant-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="assistant-info">
+                        <h3>Akıllı Asistan</h3>
+                        <p class="assistant-status">🟢 Çevrimiçi - Rule-based Chatbot</p>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closeSmartAssistant()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="smart-assistant-messages" id="smartAssistantMessages">
+                <div class="assistant-message bot-message">
+                    <div class="assistant-message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="assistant-message-content">
+                        <p>Merhaba! 👋 Ben Kodlast akıllı asistanınızım. Kural tabanlı sistem ile size yardımcı olabilirim.</p>
+                        <div class="quick-suggestions">
+                            <button onclick="sendQuickMessage('Ürün önerisi istiyorum')">🎁 Ürün Önerisi</button>
+                            <button onclick="sendQuickMessage('Cilt analizi yap')">🔍 Cilt Analizi</button>
+                            <button onclick="sendQuickMessage('Fiyat bilgisi ver')">💰 Fiyat Bilgisi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="smart-assistant-input">
+                <div class="input-container">
+                    <input type="text" id="smartAssistantInput" placeholder="Mesajınızı yazın..." onkeypress="handleSmartAssistantKeypress(event)">
+                    <button onclick="sendSmartAssistantMessage()" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="smart-assistant-suggestions">
+                    <button onclick="sendQuickMessage('Sivilce sorunu var')">🎯 Sivilce Çözümü</button>
+                    <button onclick="sendQuickMessage('Yaşlanma karşıtı ürün')">⏰ Anti-Aging</button>
+                    <button onclick="sendQuickMessage('Kargo bilgisi')">📦 Kargo</button>
+                </div>
+                <div class="assistant-disclaimer">
+                    <small>💡 Bu asistan kural tabanlı bir sistemdir. Gelecekte LLM entegrasyonu planlanmaktadır.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllPanels('clearHistory')"></div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
